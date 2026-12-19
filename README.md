@@ -67,28 +67,6 @@ Blood-Bank-Management-System/
 > ```
 > Then open `http://localhost:8000` in your browser.
 
-### Deploying to GitHub Pages
-
-1. **Create a new repository** on GitHub (or use an existing one)
-2. **Push this project** to the repository:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Blood Bank Management System"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   git push -u origin main
-   ```
-3. **Enable GitHub Pages**:
-   - Go to your repository on GitHub
-   - Navigate to **Settings** → **Pages**
-   - Under **Source**, select **Deploy from a branch**
-   - Choose **main** branch and **/ (root)** folder
-   - Click **Save**
-4. **Access your site** at `https://YOUR_USERNAME.github.io/YOUR_REPO/`
-
-The application will work correctly under a repository subpath (e.g., `https://username.github.io/repo-name/`) because all paths are relative.
-
 ## Data Persistence
 
 This application uses **browser localStorage** for data persistence:
