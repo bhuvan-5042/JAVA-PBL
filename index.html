@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">Blood Bank</h1>
+                <p class="app-subtitle">Management System</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="donors">
+                    <span class="nav-icon">👥</span>
+                    <span>Donor Management</span>
+                </button>
+                <button class="nav-btn" data-tab="stock">
+                    <span class="nav-icon">🩸</span>
+                    <span>Blood Stock</span>
+                </button>
+                <button class="nav-btn" data-tab="requests">
+                    <span class="nav-icon">📋</span>
+                    <span>Blood Requests</span>
+                </button>
+                <button class="nav-btn" data-tab="about">
+                    <span class="nav-icon">ℹ️</span>
+                    <span>About</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="reset-btn" id="resetDataBtn">Reset to Sample Data</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+                <h2 class="page-title" id="pageTitle">Dashboard</h2>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section class="tab-content active" id="dashboardTab">
+                <div class="page-header">
+                    <h2>Dashboard</h2>
+                    <p class="page-description">Overview of blood bank statistics and inventory</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-icon total-donors">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalDonors">0</span>
+                            <span class="stat-label">Total Donors</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total-units">🩸</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalUnits">0</span>
+                            <span class="stat-label">Total Units</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blood-groups">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="availableGroups">0</span>
+                            <span class="stat-label">Blood Groups</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon low-stock">⚠️</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="lowStockGroups">0</span>
+                            <span class="stat-label">Low Stock</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blood Stock Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Blood Stock Overview</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="dashboardStockTable">
+                            <thead>
+                                <tr>
+                                    <th>Blood Group</th>
+                                    <th>Units Available</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardStockBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Donor Management Tab -->
+            <section class="tab-content" id="donorsTab">
+                <div class="page-header">
+                    <h2>Donor Management</h2>
+                    <p class="page-description">Register and manage blood donors</p>
+                </div>
+
+                <!-- Add Donor Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add New Donor</h3>
+                    </div>
+                    <form class="donor-form" id="donorForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="donorName" name="name" placeholder="Enter donor name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorAge">Age <span class="required">*</span></label>
+                                <input type="number" id="donorAge" name="age" placeholder="Age" min="18" max="65" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorBloodGroup">Blood Group <span class="required">*</span></label>
+                                <select id="donorBloodGroup" name="bloodGroup" required>
+                                    <option value="">Select blood group</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorPhone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="donorPhone" name="phone" placeholder="Phone number" pattern="[0-9]+" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="donorCity">City <span class="required">*</span></label>
+                                <input type="text" id="donorCity" name="city" placeholder="City" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Add Donor</button>
+                            <button type="button" class="btn btn-secondary" id="clearDonorForm">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Donors Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Registered Donors</h3>
+                        <div class="search-box">
+                            <input type="text" id="donorSearch" placeholder="Search by name, blood group, or city...">
+                            <button type="button" class="btn btn-secondary" id="clearDonorSearch">Show All</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="donorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Blood Group</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donorsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="donorsEmptyState">
+                        <p>No donors registered yet. Add your first donor above.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blood Stock Tab -->
+            <section class="tab-content" id="stockTab">
+                <div class="page-header">
+                    <h2>Blood Stock Management</h2>
+                    <p class="page-description">Monitor and update blood inventory levels</p>
+                </div>
+
+                <!-- Stock Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Current Blood Stock</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="stockTable">
+                            <thead>
+                                <tr>
+                                    <th>Blood Group</th>
+                                    <th>Units Available</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Update Stock Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Update Stock</h3>
+                    </div>
+                    <form class="stock-form" id="stockForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="stockBloodGroup">Blood Group <span class="required">*</span></label>
+                                <select id="stockBloodGroup" name="bloodGroup" required>
+                                    <option value="">Select blood group</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="stockUnits">Units <span class="required">*</span></label>
+                                <input type="number" id="stockUnits" name="units" placeholder="Units" min="1" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-success" id="addStockBtn">Add Units (Donation)</button>
+                            <button type="button" class="btn btn-danger" id="removeStockBtn">Remove Units (Usage)</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Blood Requests Tab -->
+            <section class="tab-content" id="requestsTab">
+                <div class="page-header">
+                    <h2>Blood Requests</h2>
+                    <p class="page-description">Process blood requests and check availability</p>
+                </div>
+
+                <!-- Request Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>New Blood Request</h3>
+                    </div>
+                    <form class="request-form" id="requestForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Patient Name <span class="required">*</span></label>
+                                <input type="text" id="patientName" name="patientName" placeholder="Patient name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="requestBloodGroup">Blood Group Needed <span class="required">*</span></label>
+                                <select id="requestBloodGroup" name="bloodGroup" required>
+                                    <option value="">Select blood group</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="requestUnits">Units Needed <span class="required">*</span></label>
+                                <input type="number" id="requestUnits" name="units" placeholder="Units" min="1" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <button type="button" class="btn btn-secondary" id="clearRequestForm">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Request Result -->
+                <div class="card" id="requestResultCard" style="display: none;">
+                    <div class="card-header">
+                        <h3>Request Result</h3>
+                    </div>
+                    <div id="requestResultContent"></div>
+                </div>
+            </section>
+
+            <!-- About Tab -->
+            <section class="tab-content" id="aboutTab">
+                <div class="page-header">
+                    <h2>About This Application</h2>
+                    <p class="page-description">Information about the Blood Bank Management System</p>
+                </div>
+
+                <div class="card">
+                    <h3>Project Overview</h3>
+                    <p>This Blood Bank Management System is a web-based application converted from a Java Swing desktop application. It provides a complete solution for managing blood donors, blood stock inventory, and processing blood requests.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Features</h3>
+                    <ul class="feature-list">
+                        <li><strong>Donor Management:</strong> Add, view, search, and delete donor records</li>
+                        <li><strong>Blood Stock Tracking:</strong> Monitor inventory for all 8 blood groups (A+, A-, B+, B-, AB+, AB-, O+, O-)</li>
+                        <li><strong>Blood Requests:</strong> Process requests with automatic stock validation</li>
+                        <li><strong>Dashboard:</strong> Real-time statistics and low-stock alerts</li>
+                        <li><strong>Data Persistence:</strong> All data stored locally in browser using localStorage</li>
+                        <li><strong>Responsive Design:</strong> Works on desktop, tablet, and mobile devices</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Technologies Used</h3>
+                    <ul class="feature-list">
+                        <li>HTML5, CSS3, Vanilla JavaScript (ES6+)</li>
+                        <li>Browser localStorage for data persistence</li>
+                        <li>No external frameworks or dependencies</li>
+                        <li>Deployable as a static site (GitHub Pages compatible)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Data Storage</h3>
+                    <p>All data is stored locally in your browser using localStorage. This means:</p>
+                    <ul class="feature-list">
+                        <li>Data persists between page reloads and browser sessions</li>
+                        <li>Data is private to your browser and device</li>
+                        <li>Data is not shared between different users or devices</li>
+                        <li>Clearing browser data will reset the application</li>
+                    </ul>
+                    <p>Use the "Reset to Sample Data" button in the sidebar to restore the original sample data.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Original Java Application</h3>
+                    <p>This web application was converted from a Java Swing desktop application with the following structure:</p>
+                    <ul class="feature-list">
+                        <li><code>Main.java</code> - Entry point</li>
+                        <li><code>MainFrame.java</code> - Main GUI with 3 tabs</li>
+                        <li><code>BloodBank.java</code> - Data management and CSV persistence</li>
+                        <li><code>Donor.java</code> - Donor data model</li>
+                        <li><code>donors.csv</code> - Sample donor data</li>
+                        <li><code>stock.csv</code> - Sample blood stock data</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/donors.js"></script>
+    <script src="js/stock.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

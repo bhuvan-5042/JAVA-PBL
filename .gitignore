@@ -1,3 +1,38 @@
-*.class
+# Dependencies
+node_modules/
+bower_components/
+
+# Build outputs
+dist/
+build/
+*.min.js
+*.min.css
+
+# IDE and editor files
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS files
+*.log
+*.tmp
+*.temp
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.class
+*.jar
+*.war
+*.ear
+
+# Local development
+.env
+.env.local
+.env.*.local
