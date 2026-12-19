@@ -2,7 +2,7 @@
 
 A modern, responsive web-based Blood Bank Management System converted from a Java Swing desktop application. Built with vanilla HTML5, CSS3, and JavaScript (ES6+) with localStorage for data persistence. Deployable directly to GitHub Pages.
 
-## 📋 Features
+## Features
 
 - **Donor Management**: Add, view, search, and delete donor records
 - **Blood Stock Tracking**: Monitor inventory for all 8 blood groups (A+, A-, B+, B-, AB+, AB-, O+, O-)
@@ -12,7 +12,7 @@ A modern, responsive web-based Blood Bank Management System converted from a Jav
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
 - **No Dependencies**: Zero external frameworks or libraries required
 
-## 🛠 Technologies Used
+## Technologies Used
 
 - **HTML5** - Semantic markup and structure
 - **CSS3** - Modern styling with CSS custom properties, Flexbox, and Grid
@@ -20,7 +20,7 @@ A modern, responsive web-based Blood Bank Management System converted from a Jav
 - **localStorage** - Client-side data persistence
 - **GitHub Pages** - Static site hosting
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Blood-Bank-Management-System/
@@ -46,7 +46,7 @@ Blood-Bank-Management-System/
     └── stock.csv        # Sample blood stock data (reference)
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Running Locally
 
@@ -89,7 +89,7 @@ Blood-Bank-Management-System/
 
 The application will work correctly under a repository subpath (e.g., `https://username.github.io/repo-name/`) because all paths are relative.
 
-## 💾 Data Persistence
+## Data Persistence
 
 This application uses **browser localStorage** for data persistence:
 
@@ -107,7 +107,7 @@ This application uses **browser localStorage** for data persistence:
 
 - **Sample Data**: On first visit, the application automatically initializes with fictional sample donors and stock levels.
 
-## ⚠️ Limitations
+## Limitations
 
 | Limitation | Description |
 |------------|-------------|
@@ -118,68 +118,8 @@ This application uses **browser localStorage** for data persistence:
 | **No Backup/Restore** | No built-in backup mechanism (manual CSV export possible via console) |
 | **Static Deployment** | Cannot perform server-side operations or database queries |
 
-## 🎯 Original Java Application
 
-This web application was converted from a Java Swing desktop application with the following structure:
 
-| File | Description |
-|------|-------------|
-| `Main.java` | Entry point - creates BloodBank and launches MainFrame |
-| `MainFrame.java` | Main GUI with 3 tabs: Donors, Blood Stock, Requests |
-| `BloodBank.java` | Data management class with CSV file persistence |
-| `Donor.java` | Donor data model with CSV serialization |
-| `donors.csv` | Sample donor data |
-| `stock.csv` | Sample blood stock data |
-
-### Preserved Functionality
-
-- ✅ Donor registration with validation (age 18-65, numeric phone, required fields)
-- ✅ Donor listing with search by name, blood group, city
-- ✅ Donor deletion with confirmation
-- ✅ Blood stock display for all 8 blood groups with status indicators
-- ✅ Add/remove stock units with validation
-- ✅ Blood request processing with stock checking
-- ✅ Automatic stock increment when donor added (1 unit)
-- ✅ Dashboard statistics (total donors, units, groups, low stock)
-- ✅ Data persistence (localStorage instead of CSV files)
-
-## 📱 Responsive Breakpoints
-
-- **Desktop**: ≥ 1024px - Full sidebar, multi-column stats grid
-- **Tablet**: 768px - 1023px - Collapsible sidebar, 2-column stats grid
-- **Mobile**: < 768px - Hidden sidebar with hamburger menu, single-column layout
-
-## 🎨 Color Palette
-
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Primary | `#B91C1C` | Primary buttons, links, accents |
-| Secondary | `#7F1D1D` | Darker accents |
-| Background | `#F8FAFC` | Page background |
-| Card | `#FFFFFF` | Card backgrounds |
-| Text Primary | `#1F2937` | Main text |
-| Text Secondary | `#6B7280` | Secondary text |
-| Success | `#059669` | Success states, available stock |
-| Warning | `#D97706` | Warning states, low stock |
-| Danger | `#DC2626` | Error states, empty stock, delete actions |
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgments
-
-- Original Java Swing application by the JAVA PBL team
-- Converted to web application for broader accessibility and deployment flexibility
-- Inspired by real-world blood bank management needs
 
 ---
 
