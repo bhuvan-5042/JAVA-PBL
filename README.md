@@ -118,9 +118,3 @@ This application uses **browser localStorage** for data persistence:
 | **No Backup/Restore** | No built-in backup mechanism (manual CSV export possible via console) |
 | **Static Deployment** | Cannot perform server-side operations or database queries |
 
-
-
-
----
-
-**Built with ❤️ for the community**
